@@ -3,10 +3,10 @@
 
 fetchzip rec {
 	pname = "goose";
-	version = "1.59.0";
+	version = "1.64.0";
 
 	url = "https://github.com/aaif-goose/goose/releases/download/v${version}/Goose.zip";
-	hash = "sha256-7bkpPYrGyhxbjgJ2irRM1R4C+8LoxJwIRXc++VMUtps=";
+	hash = "sha256-2Oo7xsrDuRveEhLO08dTXTrk54vhzIRdVjxiLWdA4Rg=";
 	stripRoot = false;
 
 	postFetch = ''

@@ -3,11 +3,11 @@
 
 stdenvNoCC.mkDerivation rec {
 	pname = "quake2";
-	version = "8.70";
+	version = "8.80";
 
 	src = fetchurl {
-		url = "https://github.com/MacSourcePorts/MSPBuildSystem/releases/download/yquake2_8.70/yquake2-8.70.dmg";
-		hash = "sha256-UmoqXlN3sClYUtDJ8Mfi6nRD9/haGje6iOlR4Z+E4WY=";
+		url = "https://github.com/MacSourcePorts/MSPBuildSystem/releases/download/yquake2_8.80/yquake2-8.80.dmg";
+		hash = "sha256-+3ImzXn1WNEgYOH/WKbxMq55jvNWfDGXFai2B271Lc8=";
 	};
 
 	nativeBuildInputs = [ undmg ];

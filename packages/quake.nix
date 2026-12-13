@@ -3,11 +3,11 @@
 
 stdenvNoCC.mkDerivation rec {
 	pname = "quake";
-	version = "1.37.0";
+	version = "1.38.0";
 
 	src = fetchurl {
-		url = "https://github.com/MacSourcePorts/MSPBuildSystem/releases/download/vkQuake_1.37.0/vkQuake-1.37.0.dmg";
-		hash = "sha256-nvnr19pRxe+TclgsiE8mYkKA1JSHIPCAC8N3f4E2Erg=";
+		url = "https://github.com/MacSourcePorts/MSPBuildSystem/releases/download/vkQuake_1.38.0/vkQuake-1.38.0.dmg";
+		hash = "sha256-08hC5re+WX0aaKx1ZWyN4IiNdCOfBXRnJELtxXw7nkU=";
 	};
 
 	nativeBuildInputs = [ undmg ];

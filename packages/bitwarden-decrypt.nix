@@ -1,36 +1,19 @@
 # tool to decrypt Bitwarden exports
-{ stdenvNoCC, python3, fetchFromGitHub, writeText }:
+{ stdenvNoCC, python3, fetchFromGitHub }:
 
 let
 	python = python3.withPackages (pkgs: [ pkgs.cryptography pkgs.argon2-cffi ]);
 
 in stdenvNoCC.mkDerivation {
 	pname = "bitwarden-decrypt";
-	version = "1.6-unstable-2026-09-18";
+	version = "1.6-unstable-2026-11-18";
 
 	src = fetchFromGitHub {
 		owner = "GurpreetKang";
 		repo = "BitwardenDecrypt";
-		rev = "f6c7a9b7256c787d004ca34510e35805086d80a3";
-		hash = "sha256-6fuRXZAgYWiNE+JNO7TyR6VS4BiM4D+K+mzM9HuQPRM=";
+		rev = "313e5abffe99ee72e8ccbd0469e815138974c010";
+		hash = "sha256-NpwQtm+JuEknL5JqEmeVnVB7FtWxOleaXGdsvwl+HxQ=";
 	};
-
-	# see https://github.com/GurpreetKang/BitwardenDecrypt/pull/33
-	patches = writeText "encrypted-json-fix.patch" ''
-		--- a/BitwardenDecrypt.py
-		+++ b/BitwardenDecrypt.py
-		@@ -368,7 +368,9 @@
-		         # Email address is used as the salt in data.json, in password protected excrypted json exports there is an explicit salt key/value (and no email).
-		         email = datafile.get("salt")
-		         kdfIterations = int(datafile.get("kdfIterations"))
-		-        kdfType = 0         
-		+        kdfType = int(datafile.get("kdfType"))
-		+        kdfMemory = int(datafile.get("kdfMemory"))
-		+        kdfParallelism = int(datafile.get("kdfParallelism"))
-		         encKey = datafile.get("encKeyValidation_DO_NOT_EDIT")
-		 
-		     # Check if data.json is 2024/new/old format.
-	'';
 
 	installPhase = ''
 		mkdir -p $out/share $out/bin

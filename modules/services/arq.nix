@@ -13,8 +13,8 @@
 		in pkgs.fetchurl {
 			inherit url;
 			pname = "arq-installer";
-			version = "7.51";
-			hash = "sha256-3eiyTsuVYX7/u3FvYzMFA2hQUBy7GL/wBAtRj9feBXI=";
+			version = "7.54";
+			hash = "sha256-mRSYuJP1Hi8K+NqDB7ZlU/0BPVtJ/yIj8d4nu6ZeT/w=";
 			passthru.updateScript = ''
 				version=$(curl --silent ${releaseNotes} | \
 					xmllint --html --xpath '/html/body/h1[1]/text()' - 2> /dev/null | \

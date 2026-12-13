@@ -3,13 +3,13 @@
 
 stdenv.mkDerivation {
 	pname = "arq-restore";
-	version = "5.7-unstable-2026-04-13";
+	version = "5.7-unstable-2026-11-12";
 
 	src = fetchFromGitHub {
 		owner = "arqbackup";
 		repo = "arq_restore";
-		rev = "0911ce278a2311c3ee16746d2e3f6a5ab2be0d35";
-		hash = "sha256-Tw/iFXFLxa0D5dVBGst9jT9eZ3mN/Zz3xTPzusRGJUU=";
+		rev = "e05e36edf5ad1cc0f0f00d0a10a237d86de61eda";
+		hash = "sha256-GQymZyZ8t3UTrJ9oQwb/P02PnOa/ZtXoIJTRuyzfLX0=";
 	};
 	patches = fetchpatch {
 		url = "https://github.com/arqbackup/arq_restore/pull/52.diff";

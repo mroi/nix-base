@@ -3,10 +3,10 @@
 
 fetchzip rec {
 	pname = "gitup";
-	version = "1.5.0";
+	version = "1.6.0";
 
 	url = "https://github.com/git-up/GitUp/releases/download/v${version}/GitUp.zip";
-	hash = "sha256-Mx0MdFknkFd4GTjktipaZz2lPf3VnymvGeQ4cO/zrlU=";
+	hash = "sha256-5q/tgxxXAEccBFk4i/LRwFGUDcZtmRDkOdrzN6K8IVk=";
 	stripRoot = false;
 
 	postFetch = ''

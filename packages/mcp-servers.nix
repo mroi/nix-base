@@ -3,7 +3,7 @@
 
 	versions = {
 		apple-docs = "1.0.1";
-		pdf-reader = "8.5.5";
+		pdf-reader = "8.5.19";
 		web-search = "0.7.0";
 	};
 

@@ -39,6 +39,10 @@
 		"D69B561148F01C77C54578C10926DF5B856976AD" = { sslServer = true; };
 		# DigiCert Global Root G2: basicX509 needed by GitHub action runner
 		"DF3C24F9BFD666761B268073FE06D1CC8D4F82A4" = { basicX509 = true; sslServer = true; };
+		# Sectigo Public Server Authentication Root E46: GitHub
+		"EC8A396C40F02EBC4275D49FAB1C1A5B67BED29A" = { sslServer = [
+			"github.com" "www.github.com"
+		];};
 	};
 
 	networking.firewall.block = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin [

@@ -54,7 +54,7 @@ in ollama.overrideAttrs (attrs: {
 		 
 		 func init() {
 		 	// Override default selectors to use Bubbletea TUI instead of raw terminal I/O.
-		@@ -2220,12 +2227,18 @@
+		@@ -2323,12 +2330,18 @@
 		 	return nil
 		 }
 		 
@@ -75,7 +75,7 @@ in ollama.overrideAttrs (attrs: {
 		 	if err != nil {
 		 		return err
 		 	}
-		@@ -2282,6 +2295,27 @@
+		@@ -2385,6 +2398,27 @@
 		 		fmt.Printf("Your new public key is: \n\n%s\n", publicKeyBytes)
 		 	}
 		 	return nil
@@ -103,7 +103,7 @@ in ollama.overrideAttrs (attrs: {
 		 }
 		 
 		 func checkServerHeartbeat(cmd *cobra.Command, _ []string) error {
-		@@ -2609,6 +2643,8 @@
+		@@ -2717,6 +2751,8 @@
 		 		RunE:    RunServer,
 		 	}
 		 
@@ -115,13 +115,13 @@ in ollama.overrideAttrs (attrs: {
 	'') ++ lib.singleton (writeText "default-no-history.patch" ''
 		--- a/envconfig/config.go
 		+++ b/envconfig/config.go
-		@@ -221,7 +221,7 @@
-		 	// KvCacheType is the quantization type for the K/V cache.
-		 	KvCacheType = String("OLLAMA_KV_CACHE_TYPE")
+		@@ -229,7 +229,7 @@
+		 	// KvCachePolicy selects balanced, lean or warm idle-memory retention.
+		 	KvCachePolicy = String("OLLAMA_KV_CACHE_POLICY")
 		 	// NoHistory disables readline history.
 		-	NoHistory = Bool("OLLAMA_NOHISTORY")
 		+	NoHistory = func() bool { return true }
-		 	// NoPrune disables pruning of model blobs on startup.
+		 	// NoPrune disables automatic model-blob and KV-cache cleanup.
 		 	NoPrune = Bool("OLLAMA_NOPRUNE")
 		 	// SchedSpread allows scheduling models across all GPUs.
 		--- a/readline/history.go

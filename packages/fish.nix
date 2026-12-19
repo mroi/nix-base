@@ -1,7 +1,7 @@
 # custom derivation to reduce trust in Nixpkgs for my standard shell by enforcing oversight
 # in addition, use XDG_STATE_DIR for fish state files and generated completions
 { lib, path, stdenv, rustPlatform,
-	buildPackages, cargo, cmake, coreutils, darwin, fetchFromGitHub, fish,
+	buildPackages, cargo, cmake, coreutils, darwin, fetchFromGitHub, fetchpatch, fish,
 	fishPlugins, gawk, getent, gettext, glibcLocales, gnugrep, gnused, libiconv,
 	man-db, ncurses, ninja, nixosTests, nix-update-script, pcre2, pkg-config,
 	procps, python3, runCommand, rustc, versionCheckHook, writableTmpDirAsHomeHook,
@@ -11,9 +11,9 @@
 let
 	fish = import "${path}/pkgs/by-name/fi/fish/package.nix" {
 		# will cause errors if derivation inputs change
-		inherit buildPackages cargo cmake coreutils darwin fish fishPlugins gawk
-			getent gettext glibcLocales gnugrep gnused lib libiconv man-db ncurses
-			ninja nixosTests nix-update-script pcre2 pkg-config procps python3
+		inherit buildPackages cargo cmake coreutils darwin fetchpatch fish fishPlugins
+			gawk getent gettext glibcLocales gnugrep gnused lib libiconv man-db
+			ncurses ninja nixosTests nix-update-script pcre2 pkg-config procps python3
 			runCommand rustc versionCheckHook writableTmpDirAsHomeHook writeText;
 		# passthrough functions for argument inspection
 		stdenv = stdenv // { mkDerivation = x: lib.fix x; };
@@ -87,7 +87,7 @@ in stdenv.mkDerivation {
 		message = "propagatedBuildInputs changed";
 	};
 
-	patches = writeText "fish-fix-xdg.patch" ''
+	patches = assert fish.version == "4.9.3"; [(writeText "fish-fix-xdg.patch" ''
 		--- a/src/path.rs	2026-07-24 20:47:25
 		+++ b/src/path.rs	2026-07-24 20:52:09
 		@@ -70,7 +70,7 @@
@@ -129,7 +129,10 @@ in stdenv.mkDerivation {
 		         )
 		     if not args.stdout:
 		         try:
-	'';
+	'') (fetchpatch {
+		url = "https://github.com/fish-shell/fish-shell/commit/95dccbe55eefe73e526563296beded4a8407b8a8.diff";
+		hash = "sha256-iJPTdruRzoq222ILFqhftlQLjgmMP891ys6exiYX/qc=";
+	})];
 
 	preConfigure = expect {
 		expected = "patchShebangs ./build_tools/git_version_gen.sh\npatchShebangs ./tests/test_driver.py\n";

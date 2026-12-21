@@ -105,6 +105,7 @@
 				/^Checking volume/{s/^/%UNDERLINE%/;s/$/%NOUNDERLINE%/;}
 				/^warning:/{s/^/%YELLOW%/;s/$/%NORMAL%/;}
 				/^Skipped .* repairs/{s/^/%RED%/;s/$/%NORMAL%/;}
+				/issues that can be repaired$/{s/^/%RED%/;s/$/%NORMAL%/;}
 				/needs to be repaired$/{s/^/%RED%/;s/$/%NORMAL%/;}
 				/appears to be OK$/{s/^/%GREEN%/;s/$/%NORMAL%/;}
 			'

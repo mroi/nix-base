@@ -92,7 +92,7 @@ in {
 			sqlite3 -tabs "$db" "SELECT id FROM session WHERE time_updated < $age" | {
 				if read -r first ; then
 					{ echo "$first" ; cat ; } | \
-						trace xargs --no-run-if-empty --max-args=1 ${opencode} --pure session delete
+						trace xargs --no-run-if-empty --max-args=1 ${opencode} --pure session delete || true
 					trace sqlite3 "$db" VACUUM
 				fi
 			}

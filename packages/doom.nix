@@ -1,25 +1,39 @@
 # Doom and Doom 2 game engine
-{ lib, stdenvNoCC, fetchzip, doom1-gamedata ? null, doom2-gamedata ? null }:
+{ lib, stdenvNoCC, fetchurl, undmg, writeText, doom1-gamedata ? null, doom2-gamedata ? null }:
 
 stdenvNoCC.mkDerivation rec {
 	pname = "doom";
-	version = "g4.14.2";
+	version = "5.0.4";
 
 	src = let
 		dashedVersion = lib.replaceString "." "-" (lib.removePrefix "g" version);
-	in fetchzip {
-		url = "https://github.com/ZDoom/gzdoom/releases/download/${version}/gzdoom-${dashedVersion}-macos.zip";
-		hash = "sha256-1sSGgTpOttA6j1Q7KzpqoUOAiY0kYWUQdwA5HYwlo/0=";
-		stripRoot = false;
+	in fetchurl {
+		url = "https://github.com/MacSourcePorts/MSPBuildSystem/releases/download/UZDoom_5.0.4/UZDoom-5.0.4.dmg";
+		hash = "sha256-Zb91LXNmPT0p+YOiGS9Daj5gREtTj/BO+khVeS63ADE=";
 	};
 
+	nativeBuildInputs = [ undmg ];
+	sourceRoot = ".";
 	__noChroot = true;
 
+	patches = writeText "app-store-category.patch" ''
+		--- a/UZDoom.app/Contents/Info.plist
+		+++ b/UZDoom.app/Contents/Info.plist
+		@@ -25,7 +25,7 @@
+		     <key>NSHighResolutionCapable</key>
+		     <true/>
+		     <key>LSApplicationCategoryType</key>
+		-    <string>public.app-category.games</string>
+		+    <string>public.app-category.action-games</string>
+		 </dict>
+		 </plist>
+		 
+	'';
+
 	installPhase = ''
-		/usr/sbin/dot_clean GZDoom.app
 		mkdir -p $out/Applications
-		mv GZDoom.app $out/Applications/Doom.app
-		cp ${./doom-icon.icns} $out/Applications/Doom.app/Contents/Resources/zdoom.icns
+		mv UZDoom.app $out/Applications/Doom.app
+		cp ${./doom-icon.icns} $out/Applications/Doom.app/Contents/Resources/UZDoom.icns
 	'' + lib.optionalString (doom1-gamedata != null) ''
 		cp ${doom1-gamedata} $out/Applications/Doom.app/Contents/Resources/doom.wad
 	'' + lib.optionalString (doom2-gamedata != null) ''
@@ -31,22 +45,18 @@ stdenvNoCC.mkDerivation rec {
 	dontFixup = true;
 
 	passthru.updateScript = ''
-		release=$(curl --silent https://api.github.com/repos/ZDoom/gzdoom/releases/latest | jq --raw-output .name)
-		version=''${release#GZDoom }
-		updateVersion version "$version"
-		if didUpdate ; then
-			dashedVersion=$(echo "''${version#g}" | tr . -)
-			curl --silent --location --output GZDoom.zip "https://github.com/ZDoom/gzdoom/releases/download/''${version}/gzdoom-''${dashedVersion}-macos.zip"
-			mkdir root
-			unzip -q -d root GZDoom.zip
-			# merge Apple double files on a copy of the app, otherwise signature checking fails
-			cp -Rl root/GZDoom.app ./
-			if $isDarwin && dot_clean GZDoom.app && checkSig GZDoom.app MHNLSTH76Z ; then
-				updateHash hash "$(nix hash path root)"
+		release=$(curl --silent https://api.github.com/repos/UZDoom/UZDoom/releases/latest | jq --raw-output .name)
+		version=''${release#UZDoom }
+		# fetch compiled version info from MacSourcePorts
+		curl --silent 'https://api.github.com/repos/MacSourcePorts/MSPBuildSystem/releases?per_page=100' | \
+			jq --raw-output '[.[] | select(.name | startswith("UZDoom"))] | sort_by(.updated_at)[-1] | .assets[0] | "\(.name) \(.browser_download_url) \(.digest)"' | \
+			if read -r file url hash && test "$file" = "UZDoom-''${version}.dmg" ; then
+				updateVersion version "$version"
+				updateUrl url "$url"
+				updateHash hash "$(nix hash convert --hash-algo sha256 --from base16 "''${hash#sha256:}")"
 			else
-				updateHash hash ${lib.fakeHash}
+				printWarning "MacSourcePorts does not have UZDoom $version precompiled"
+				printInfo 'https://www.macsourceports.com/game/doom'
 			fi
-			rm -r root GZDoom.app GZDoom.zip
-		fi
 	'';
 }
